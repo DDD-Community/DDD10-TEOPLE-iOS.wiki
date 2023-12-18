@@ -4,7 +4,7 @@
    - `develop`: 출시 및 배포 전 기능 개발을 위한 브랜치
    - `support`: feature, docs, fix, hotfix 등 issue 단위 개발을 위한 브랜치
 2. `develop`브랜치를 **Default branch**로 관리한다.
-3. support 브랜치의 **사용 목적 및 작업 내용 달성 직후 삭제**한다.
+3. support 브랜치의 **사용 목적 및 작업 내용 달성 시, 상위 브랜치로 merge 후 삭제**한다.
 4. 모든 브랜치 이름은 **알파벳 소문자만 사용**한다. 
    - 단, support 브랜치의 경우, 이슈 번호를 표기할 때만 숫자를 사용한다.
 5. support브랜치는 사용 목적, 이슈 번호, 작업 내용을 Branch naming으로 설정한다.
