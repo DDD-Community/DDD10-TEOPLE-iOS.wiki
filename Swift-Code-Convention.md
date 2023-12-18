@@ -366,6 +366,8 @@
   ```
 
   **나쁜 예**
+  ```swift
   final class MyViewController: UIViewController, UITableViewDataSource, UITableViewDelegate {
     // ...
   }
+  ```
