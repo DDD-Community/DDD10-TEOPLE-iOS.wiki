@@ -103,6 +103,22 @@
 
 ## 프로토콜(Protocol)
 - 프로토콜의 이름에는 `UpperCamelCase`를 사용합니다.
+- **~을 할수 있음**을 설명하는 프로토콜은 형용사로 작성해야 한다.
+  ```swift
+  protocol Car {
+    var speed: Int { get set }
+    var name: String { get }
+
+    func speedUp(speed: Int) -> Bool
+  }
+  ```
+
+  ```swift
+  protocol Drivable {
+    func accelerate(speed: Int) -> ()
+    func slowDown(speed: Int) -> ()
+  }
+  ```
 - 구조체나 클래스에서 프로토콜을 채택할 때는 콜론과 빈칸을 넣어 구분하여 명시합니다.
 - extension을 통해 채택할 때도 동일하게 적용됩니다.
 
