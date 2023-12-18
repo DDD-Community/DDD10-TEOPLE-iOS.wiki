@@ -214,6 +214,25 @@
   ```
 
 # 타입(Type)
+## 타입 추론
+- 컴팩트한 코드를 지향하고, 컴파일러가 단일 인스턴스의 상수나 변수의 타입을 추론하도록 한다.
+- CGFloat나 Int64와 같은 노멀 타입이 아닌 경우, 특정 타입을 지정한다.
+  **좋은 예**
+  ```swift
+  let apple = "Developer"
+  let book1 = Book()
+  let age = 25
+  let frameWidth: CGFloat = 120
+  ```
+
+  **나쁜 예**
+  ```swift
+  let apple: String = "Developer"
+  let book1: Book = Book()
+  let age: Int = 25
+  ```
+
+## 타입 어노테이션
 - `Array<T>`와 `Dictionary<T: U>`보다는 [T], [T: U]를 사용한다.
 
   **좋은 예**
@@ -226,6 +245,18 @@
   ```swift
   var messages: Array<String>?
   var names: Dictionary<Int, String>?
+  ```
+- 빈 배열과 딕셔너리 선언 시, 타입 명시를 지향한다.
+  **좋은 예**
+  ```swift
+  var student: [String: String] = [:]
+  var students: [String] = []
+  ```
+
+  **나쁜 예**
+  ```swift
+  var student = [String: String]()
+  var students = [String]()
   ```
 
 # 주석(Comment)
