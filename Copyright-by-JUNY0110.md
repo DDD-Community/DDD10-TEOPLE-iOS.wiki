@@ -1,0 +1,1 @@
+copyrightⓒ 2023 All rights reserved by [JUNY0110](https://github.com/juny0110)
