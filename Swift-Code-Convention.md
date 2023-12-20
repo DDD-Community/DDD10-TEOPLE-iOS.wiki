@@ -389,7 +389,7 @@
         layout()
     }
   ```
-- ViewController에 view의 레이아웃을 배치하는 것을 `layout()`, view의 속성을 다루는 것은 `attribute()`, 그 외 설정에 대한 것은 `configure()` 또는 `setup~` 메서드에 작성한다.
+- ViewController에 view의 레이아웃을 배치하는 것을 `layout()`, view의 속성을 다루는 것은 `attribute()`, 그 외 설정에 대한 것은 `configure~()` 또는 `setup~()` 메서드에 작성한다.
 
 **예시**
 ```swift
