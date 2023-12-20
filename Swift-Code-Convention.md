@@ -306,6 +306,7 @@
   ```
 
 # 프로그래밍 권장사항
+### 초기화
 - 가능하다면 변수를 정의할 때, 함께 초기화한다.
   ```swift
   var number: Int
@@ -317,6 +318,8 @@
     return $0
   }(UILabel())
   ```
+
+### Enum
 - 상수를 정의할 때는 `enum`을 만들어 비슷한 상수끼리 모아둔다.
   - 재사용성 및 유지보수성 향상
   - struct를 사용하지 않아 생성자가 제공되지 않는 자료형을 사용할 수 있다.
@@ -342,8 +345,7 @@
     }
     ```
 
-- 더 이상 상속이 발생하지 않는 클래스는 항상 `final`키워드로 선언한다.
-- 변수 및 메서드에 접근제어자(open, public, internal, filePrivate, private)를 사용해 불필요한 접근을 최소화한다.
+### Protocol
 - 프로토콜(Protocol)을 적용할 때에는 extension을 만들어 관련된 메서드를 모아둔다.
 
   **좋은 예**
@@ -371,3 +373,68 @@
     // ...
   }
   ```
+
+- 더 이상 상속이 발생하지 않는 클래스는 항상 `final`키워드로 선언한다.
+- 변수 및 메서드에 접근제어자(open, public, internal, filePrivate, private)를 사용해 불필요한 접근을 최소화한다.
+
+### UIKit
+- Properties, Views, LifeCycle, Methods 순으로 구분하는 것을 원칙으로 한다.
+  - 필요 시, 세분화하여 구분할 수 있다.
+- `LifeCycle` 내부에는 직접적인 코드 작성을 지양한다.
+  ```swift
+    override func viewDidLoad() {
+        super.viewDidLoad()
+
+        attribute()
+        layout()
+    }
+  ```
+- ViewController에 view의 레이아웃을 배치하는 것을 `layout()`, view의 속성을 다루는 것은 `attribute()`, 그 외 설정에 대한 것은 `configure()` 또는 `setup~` 메서드에 작성한다.
+
+**예시**
+```swift
+import UIKit
+
+final class ViewController: UIViewController {
+
+  // MARK: - Properties
+
+  private var datum = [String]()
+
+  // MARK: - Enum
+    
+  private enum Metric {
+    case ~
+    case ~
+  }
+
+  // MARK: - Views
+
+  private let label: UILabel = {
+    $0.text = ""
+    return $0
+  }(UILabel())
+
+  // MARK: - LifeCycle
+
+  override func viewDidLoad() {
+    super.viewDidLoad()
+
+    layout()
+    attribute()
+  }
+
+  // MARK: - Methods
+  
+  private func layout() {
+    view.addSubview(label)
+    label.snp.makeConstraints {
+      $0.edges.equalToSuperview()
+    }
+  }
+
+  private func attribute() {
+    view.background = .white
+  }
+}
+```
