@@ -1,8 +1,9 @@
 **23.12.21.(목) 변경사항**
-- MARK 주석 `- 하이픈` 명시 내용 구체화
-- 클로저 사용 시 Shorthand Argument(단축인자. $0, $1, ...) 적극 활용 내용 추가
-- 네임스페이스 카테고리 추가
-- 프로그래밍 권장사항에 addSubview(UIView), constraint 코드 스타일 관련 사항 추가
+- MARK 주석 `- (하이픈)` 명시 내용 구체화
+- 파라미터 마지막에 클로저가 등장할 시, `후행 클로저 사용`에 관한 내용 추가
+- 클로저 사용 시, `Shorthand Argument`(단축인자. $0, $1, ...) 적극 활용 내용 추가
+- `네임 스페이스` 카테고리 추가
+- 프로그래밍 권장사항에 `addSubview(UIView)`, `constraint` 코드 스타일 관련 사항 추가
 
 
 # 코드 레이아웃
@@ -40,6 +41,7 @@
     destructiveButtonTitle: "삭제해주세요"
   )
   ```
+
   - 단, 파라미터에 클로저가 2개 이상 존재하는 경우, 무조건 내려쓰기를 한다.
     ```swift
     UIView.animate(
@@ -239,14 +241,23 @@
   let completionBlock: (Void -> Void)?
   ```
 
-- Closure 정의 시, 가능한 경우 타입 정의를 생략하고, Shorthand Argument(= 단축인자. $0, $1, ...)를 적극 활용한다.
+- 파라미터 마지막에 클로저가 등장할 시, `Trailing Closure(후행 클로저)`로 작성한다.
+  ```swift
+  func complete(number: Int, completion: @escaping () -> Void) { 
+    //... 
+  }
+
+  complete(1) { print("Hello") }
+  ```
+
+- Closure 정의 시, 가능한 경우 타입 정의를 생략하고, `Shorthand Argument`(= 단축인자. $0, $1, ...)를 적극 활용한다.
  
   **좋은 예**
   ```swift
-    ...,
-    completion: { 
-      print($0) // 단축인자 활용 권장
-    }
+  ...,
+  completion: { 
+    print($0) // 단축인자 활용 권장
+  }
   ```
 
   ```swift
