@@ -92,6 +92,27 @@
   import URLNavigator
   ```
 
+## 네임 스페이스(Name Space)
+- 네임 스페이스는 Font, Color, Text 등으로 구분되며, 각각의 파일로 관리한다.
+  ```swift
+    enum TextLiteral {
+      static let nameLabelText = "홍길동"
+      static let bioLabelText = "남성"
+    }
+  ```
+  ```swift
+    enum FontLiteral {
+      static let nameLabelFont = UIFont.boldSystemFont(ofSize: 14)
+      static let bioLabelFont = UIFont.boldSystemFont(ofSize: 12)
+    }
+  ```
+  ```swift
+    enum ColorLiteral {
+      static let nameLabelText = 0x000000.color
+      static let bioLabelText = 0x333333.color ~ 70%
+    }
+  ```
+
 
 # 네이밍(Naming)
 ## 클래스와 구조체(Class & Structure)
@@ -196,27 +217,6 @@
     // `UserCell`이라는 클래스가 존재할 경우 컴파일 에러 발생
     func UserCell(_ cell: UserCell, didTapFollowButtonWith user: User)
   }
-  ```
-
-## 네임 스페이스(Name Space)
-- 네임 스페이스는 Font, Color, Text 등으로 구분되며, 각각의 파일로 관리한다.
-  ```swift
-    enum TextLiteral {
-      static let nameLabelText = "홍길동"
-      static let bioLabelText = "남성"
-    }
-  ```
-  ```swift
-    enum FontLiteral {
-      static let nameLabelFont = UIFont.boldSystemFont(ofSize: 14)
-      static let bioLabelFont = UIFont.boldSystemFont(ofSize: 12)
-    }
-  ```
-  ```swift
-    enum ColorLiteral {
-      static let nameLabelText = 0x000000.color
-      static let bioLabelText = 0x333333.color ~ 70%
-    }
   ```
 
 # 클로저(Closure)
