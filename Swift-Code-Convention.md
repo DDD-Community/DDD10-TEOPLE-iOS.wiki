@@ -67,13 +67,13 @@
 - 모든 파일은 빈 줄로 끝나도록 한다.
 - MARK 구문 위와 아래에는 공백을 삽입한다.
   ```swift
-  // MARK: Layout
+  // MARK: - Layout
 
   override func layoutSubviews() {
     // doSomething()
   }
 
-  // MARK: Actions
+  // MARK: - Methods
 
   override func menuButtonDidTap() {
     // doSomething()
@@ -198,6 +198,27 @@
   }
   ```
 
+## 네임 스페이스(Name Space)
+- 네임 스페이스는 Font, Color, Text 등으로 구분되며, 각각의 파일로 관리한다.
+  ```swift
+    enum TextLiteral {
+      static let nameLabelText = "홍길동"
+      static let bioLabelText = "남성"
+    }
+  ```
+  ```swift
+    enum FontLiteral {
+      static let nameLabelFont = UIFont.boldSystemFont(ofSize: 14)
+      static let bioLabelFont = UIFont.boldSystemFont(ofSize: 12)
+    }
+  ```
+  ```swift
+    enum ColorLiteral {
+      static let nameLabelText = 0x000000.color
+      static let bioLabelText = 0x333333.color ~ 70%
+    }
+  ```
+
 # 클로저(Closure)
 - 파라미터와 리턴 타입이 없는 Closure 정의 시, `() -> Void`형식을 사용한다.
   **좋은 예**
@@ -211,13 +232,20 @@
   let completionBlock: (Void -> Void)?
   ```
 
-- Closure 정의 시, 가능한 경우 타입 정의를 생략한다.
+- Closure 정의 시, 가능한 경우 타입 정의를 생략하고, Shorthand Argument(= 단축인자. $0, $1, ...)를 적극 활용한다.
  
   **좋은 예**
   ```swift
+    ...,
+    completion: { 
+      print($0) // 단축인자 활용 권장
+    }
+  ```
+
+  ```swift
   ...,
-  completion: { finished in
-    // doSomething()
+  completion: { finished in // Argument를 명시하는 것이 코드 가독성에 유리할 때는 Argument 사용
+    doSomething()
   }
   ```
 
@@ -286,7 +314,7 @@
     var nameLabel: UILabel!
   }
   ```
-- `// MARK: -`를 사용해 연관된 코드를 구분짓는다.
+- MARK주석 사용 시,  `-(하이픈)`을 사용해 연관된 코드를 구분짓는다.
   ```swift
   // MARK: - Init
 
@@ -308,15 +336,16 @@
 # 프로그래밍 권장사항
 ### 초기화
 - 가능하다면 변수를 정의할 때, 함께 초기화한다.
-  ```swift
-  var number: Int
-  number = 0
 
-  let label: UILabel = {
-    $0.text = "레이블입니다."
-    $0.backgroundColor = .yellow
-    return $0
-  }(UILabel())
+  **좋은 예**
+  ```swift
+  var number = 0
+  ```
+
+  **나쁜 예**
+  ```swift
+    var number: Int
+    number = 0
   ```
 
 ### Enum
@@ -332,21 +361,11 @@
         static let nameLabelTopBottom = 8.f
         static let bioLabelTop = 6.f
       }
-
-      private enum Font {
-        static let nameLabel = UIFont.boldSystemFont(ofSize: 14)
-        static let bioLabel = UIFont.boldSystemFont(ofSize: 12)
-      }
-
-      private enum Color {
-        static let nameLabelText = 0x000000.color
-        static let bioLabelText = 0x333333.color ~ 70%
-      }
     }
     ```
 
 ### Protocol
-- 프로토콜(Protocol)을 적용할 때에는 extension을 만들어 관련된 메서드를 모아둔다.
+- 프로토콜(Protocol)을 채택할 때에는 extension을 만들어 해당 프로토콜과 관련된 메서드를 모아둔다.
 
   **좋은 예**
   ```swift
@@ -389,7 +408,9 @@
         layout()
     }
   ```
+- UIView 등의 view의 속성을 클로저로 초기화할 때, 리턴 값은 Shorthand Argument($0, $1, ...)를 적극 활용한다. 
 - ViewController에 view의 레이아웃을 배치하는 것을 `layout()`, view의 속성을 다루는 것은 `attribute()`, 그 외 설정에 대한 것은 `configure~()` 또는 `setup~()` 메서드에 작성한다.
+- layout()메서드는 addSubview(UIView)를 먼저 작성해 모든 view를 메모리에 올려둔 상태에서 각 view에 대한 Constraint를 설정한다.
 
 **예시**
 ```swift
