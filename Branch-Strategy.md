@@ -12,8 +12,8 @@
   - 브랜치 구분
     - main으로부터 develop 브랜치 분리
       - **main 브랜치**에서 긴급한 버그 식별 시, **hotfix 브랜치** 분리
-    - 기능 개발: develop으로부터 support 브랜치(feature, fix, ...) 분리
     - 릴리즈 버전 관리: develop으로부터 release 브랜치 분리
+    - 기능 개발: develop으로부터 support 브랜치(feature, fix, ...) 분리
     - 브랜치에 대한 컨벤션은 [Branch Convention](https://github.com/JUNY0110/iOS_Repository_Template/wiki/Branch-Convention)에서 확인
   - 원칙: `1이슈 - 1브랜치 - 1PR`을 원칙으로 한다.
   - 종류
