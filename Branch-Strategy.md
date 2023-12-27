@@ -15,8 +15,9 @@
     - 릴리즈 버전 관리: develop으로부터 release 브랜치 분리
     - 기능 개발: develop으로부터 support 브랜치(feature, fix, ...) 분리
     - 브랜치에 대한 컨벤션은 [Branch Convention](https://github.com/JUNY0110/iOS_Repository_Template/wiki/Branch-Convention)에서 확인
-  - 원칙: `1이슈 - 1브랜치 - 1PR`을 원칙으로 한다.
-  - 종류
-    - Squash & Merge: `feature` -> `develop`
-    - No Fast-Forward Merge: `(release, hotfix)` -> `(develop, main)`
-    - Rebase & Merge: merge 전 브랜치 최신화
+  - Merge
+    - 원칙: `1이슈 - 1브랜치 - 1PR`을 원칙으로 한다.
+    - 종류
+      - Squash & Merge: `feature` -> `develop`
+      - No Fast-Forward Merge: `(release, hotfix)` -> `(develop, main)`
+      - Rebase & Merge: merge 전 브랜치 최신화
