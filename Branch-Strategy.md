@@ -1,5 +1,5 @@
-## 브랜치 전략
-### Git-Flow
+# 브랜치 전략
+## Git-Flow
 <img src="https://github.com/JUNY0110/iOS_Repository_Template/assets/98405970/2b0e0fc5-27fb-4052-aeeb-bf0cd758df35" width="500">
 
 - 특징
