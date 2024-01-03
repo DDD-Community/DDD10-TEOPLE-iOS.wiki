@@ -1,6 +1,3 @@
-# SwiftUI Code Convention
-
-
 ### 참고자료
 [채널톡 ios-convention-guide](https://github.com/channel-io/ios-convention-guide/blob/master/docs/SwiftUI.md)를 참고하였습니다.
 
