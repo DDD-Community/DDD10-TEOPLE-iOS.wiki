@@ -1,5 +1,5 @@
-### 참고자료
-[채널톡 ios-convention-guide](https://github.com/channel-io/ios-convention-guide/blob/master/docs/SwiftUI.md)를 참고하였습니다.
+# SwiftUI Code Convention
+해당 문서는 [채널톡 ios-convention-guide](https://github.com/channel-io/ios-convention-guide/blob/master/docs/SwiftUI.md)를 참고하였습니다.
 
 ## SubView 선언 규칙
 - @ViewBuilder 함수보다 struct를 활용한 SubView선언을 지향한다.
