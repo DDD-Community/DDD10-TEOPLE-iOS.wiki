@@ -111,6 +111,7 @@
 
 ## 속성(Property)
 - 필수 Propety는 init시점에 적용한다. 옵셔널한 Property는 ViewModifier함수로 참조한다.
+  - ViewModifier함수 생성 시, Property에 대한 불필요한 접근을 최소화하기 위해 접근제어자를 활용한다.
   ```swift
     // Required Action
     struct ChannelButton: View {
