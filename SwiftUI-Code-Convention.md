@@ -1,6 +1,20 @@
 # SwiftUI Code Convention
 해당 문서는 [채널톡 ios-convention-guide](https://github.com/channel-io/ios-convention-guide/blob/master/docs/SwiftUI.md)를 참고하였습니다.
 
+## 개행 규칙
+- body 내부의 View를 여러 개 생성할 때에는 개행을 둔다.
+  - 단, body의 처음과 끝은 개행을 두지 않는다.
+  ```swift
+    var body: some View {
+      Text("Hello")
+        .frame(width: 200, height: 50, alignment: .center)
+
+      Spacer()
+
+      Text("World")
+    }
+  ```
+
 ## SubView 선언 규칙
 - @ViewBuilder 함수보다 struct를 활용한 SubView선언을 지향한다.
   - 부모 뷰에 있는 @State를 변경하기 위해 @ViewBuilder를 통해 함수 선언이 가능하지만, 뷰 계층 간 위계를 명확히 하기 위해 @Binding을 사용한다.
